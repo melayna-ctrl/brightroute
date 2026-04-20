@@ -1,62 +1,784 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bright Route Initiative</title>
+  <meta
+    name="description"
+    content="Bright Route Initiative helps rural students succeed through early identification, predictive tracking, family stabilization, and student-run enterprise."
+  />
   <style>
-    body { font-family: Arial; margin:0; background:#f5f5f5; text-align:center;}
-    .section { padding:60px 20px; }
-    .dark { background:#0a1f44; color:white; }
-    h1 { font-size:40px; }
-    h2 { font-size:28px; margin-bottom:20px;}
-    .stats { display:flex; justify-content:center; gap:40px; flex-wrap:wrap;}
-    .stat { font-size:28px; font-weight:bold;}
+    :root{
+      --navy:#163f6b;
+      --blue:#5aa9dd;
+      --blue-dark:#2f77b5;
+      --light:#f5fbff;
+      --line:#d8eaf6;
+      --text:#1d3557;
+      --muted:#5f7894;
+      --white:#ffffff;
+      --shadow:0 18px 45px rgba(22,63,107,.12);
+      --radius:24px;
+      --max:1200px;
+    }
+
+    *{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      margin:0;
+      font-family:Inter, Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(90,169,221,.14), transparent 24%),
+        linear-gradient(180deg, #fbfeff 0%, #eef7fd 100%);
+    }
+
+    img{max-width:100%; display:block;}
+    a{text-decoration:none; color:inherit;}
+
+    .container{
+      width:min(calc(100% - 32px), var(--max));
+      margin:0 auto;
+    }
+
+    .site-header{
+      position:sticky;
+      top:0;
+      z-index:100;
+      backdrop-filter:blur(10px);
+      background:rgba(255,255,255,.85);
+      border-bottom:1px solid rgba(216,234,246,.9);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      padding:14px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      font-weight:800;
+    }
+
+    .brand img{
+      width:140px;
+      height:auto;
+      object-fit:contain;
+    }
+
+    .brand-text{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+
+    .brand-text strong{
+      font-size:1.05rem;
+      color:var(--navy);
+    }
+
+    .brand-text span{
+      font-size:.92rem;
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    .nav-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:22px;
+      font-weight:700;
+      color:var(--muted);
+    }
+
+    .hero{
+      padding:64px 0 44px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:28px;
+      align-items:center;
+    }
+
+    .eyebrow{
+      display:inline-block;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(90,169,221,.12);
+      color:var(--blue-dark);
+      font-weight:800;
+      font-size:.9rem;
+      letter-spacing:.02em;
+    }
+
+    h1{
+      margin:16px 0 16px;
+      font-size:clamp(2.6rem, 6vw, 5rem);
+      line-height:.96;
+      letter-spacing:-.04em;
+      color:var(--navy);
+    }
+
+    .hero p{
+      margin:0;
+      color:var(--muted);
+      font-size:1.08rem;
+      line-height:1.75;
+      max-width:60ch;
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-top:26px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:14px 22px;
+      border-radius:999px;
+      font-weight:800;
+      transition:.2s ease;
+      border:1px solid transparent;
+    }
+
+    .btn.primary{
+      background:linear-gradient(135deg, var(--blue-dark), var(--blue));
+      color:#fff;
+      box-shadow:var(--shadow);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--navy);
+      border-color:var(--line);
+    }
+
+    .hero-card{
+      background:rgba(255,255,255,.9);
+      border:1px solid var(--line);
+      border-radius:32px;
+      padding:22px;
+      box-shadow:var(--shadow);
+    }
+
+    .hero-card .hero-image{
+      border-radius:20px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      cursor:pointer;
+    }
+
+    .hero-card h3{
+      margin:18px 0 8px;
+      font-size:1.4rem;
+      color:var(--navy);
+    }
+
+    .hero-card p{
+      color:var(--muted);
+      line-height:1.7;
+      margin:0;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:18px;
+    }
+
+    .stat{
+      background:var(--light);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:16px;
+    }
+
+    .stat strong{
+      display:block;
+      font-size:1.5rem;
+      color:var(--blue-dark);
+      margin-bottom:6px;
+    }
+
+    section{
+      padding:44px 0;
+    }
+
+    .section-head{
+      margin-bottom:20px;
+    }
+
+    .section-head h2{
+      margin:0 0 10px;
+      font-size:clamp(2rem, 4vw, 3.2rem);
+      line-height:1.02;
+      letter-spacing:-.03em;
+      color:var(--navy);
+    }
+
+    .section-head p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.75;
+      max-width:70ch;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:24px;
+      box-shadow:var(--shadow);
+    }
+
+    .card h3{
+      margin:0 0 10px;
+      font-size:1.25rem;
+      color:var(--navy);
+    }
+
+    .card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .feature-list{
+      margin:14px 0 0;
+      padding-left:18px;
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .feature-list li + li{
+      margin-top:8px;
+    }
+
+    .gallery{
+      display:grid;
+      gap:22px;
+    }
+
+    .image-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:32px;
+      padding:18px;
+      box-shadow:var(--shadow);
+    }
+
+    .image-card img{
+      width:100%;
+      border-radius:20px;
+      border:1px solid var(--line);
+      cursor:pointer;
+    }
+
+    .image-caption{
+      padding:14px 4px 4px;
+    }
+
+    .image-caption h3{
+      margin:0 0 6px;
+      font-size:1.2rem;
+      color:var(--navy);
+    }
+
+    .image-caption p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .impact-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+
+    .impact-box{
+      background:linear-gradient(180deg, rgba(255,255,255,.94), rgba(241,249,255,.96));
+      border:1px solid var(--line);
+      border-radius:32px;
+      padding:26px;
+      box-shadow:var(--shadow);
+    }
+
+    .impact-box h3{
+      margin:0 0 10px;
+      color:var(--navy);
+      font-size:1.45rem;
+    }
+
+    .impact-box p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.75;
+    }
+
+    .impact-big{
+      font-size:clamp(2.6rem, 6vw, 4.8rem);
+      color:var(--blue-dark);
+      font-weight:900;
+      line-height:1;
+      margin:8px 0 10px;
+    }
+
+    .cta{
+      margin-top:10px;
+      background:linear-gradient(135deg, #153c67, #2c6fa8 60%, #67b7e5);
+      color:#fff;
+      border-radius:36px;
+      padding:34px;
+      box-shadow:var(--shadow);
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:20px;
+      align-items:center;
+    }
+
+    .cta h2{
+      margin:0 0 12px;
+      color:#fff;
+      font-size:clamp(2rem,4vw,3rem);
+    }
+
+    .cta p{
+      margin:0;
+      color:rgba(255,255,255,.88);
+      line-height:1.8;
+    }
+
+    .cta .btn.secondary{
+      background:rgba(255,255,255,.12);
+      color:#fff;
+      border-color:rgba(255,255,255,.28);
+      justify-self:start;
+    }
+
+    footer{
+      padding:28px 0 46px;
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    .lightbox{
+      position:fixed;
+      inset:0;
+      background:rgba(8,22,39,.88);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      z-index:999;
+    }
+
+    .lightbox.open{
+      display:flex;
+    }
+
+    .lightbox img{
+      max-width:min(96vw, 1400px);
+      max-height:88vh;
+      border-radius:20px;
+      box-shadow:0 24px 70px rgba(0,0,0,.35);
+    }
+
+    .lightbox-close{
+      position:absolute;
+      top:16px;
+      right:24px;
+      font-size:42px;
+      color:#fff;
+      cursor:pointer;
+      line-height:1;
+      font-weight:300;
+    }
+
+    @media (max-width: 980px){
+      .hero-grid,
+      .cards,
+      .impact-grid,
+      .cta{
+        grid-template-columns:1fr;
+      }
+
+      .nav{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .stats{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media (max-width: 640px){
+      .brand{
+        align-items:flex-start;
+      }
+
+      .brand img{
+        width:110px;
+      }
+
+      .hero,
+      section{
+        padding:34px 0;
+      }
+
+      .hero-card,
+      .card,
+      .impact-box,
+      .cta,
+      .image-card{
+        padding:18px;
+      }
+
+      .nav-links{
+        gap:14px;
+      }
+    }
   </style>
 </head>
-
 <body>
 
-<div class="section dark">
-  <h1>Bright Route Initiative</h1>
-  <p>Preventing Dropouts Before They Start</p>
-</div>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <img src="Screenshot 2026-04-17 130110.png" alt="BRI logo" />
+        <div class="brand-text">
+          <strong>Bright Route Initiative</strong>
+          <span>Earlier intervention for rural student success</span>
+        </div>
+      </a>
 
-<div class="section">
-  <h2>The Problem Starts Early</h2>
-  <div class="stats">
-    <div class="stat">75%<br><small>identified by 6th grade</small></div>
-    <div class="stat">38%<br><small>rural dropout rates</small></div>
-    <div class="stat">$300K+<br><small>cost per dropout</small></div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#model">Model</a>
+        <a href="#visuals">Visuals</a>
+        <a href="#impact">Impact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Rural student success starts earlier</span>
+          <h1>Building a brighter route to graduation.</h1>
+          <p>
+            The Bright Route Initiative is designed to close the rural opportunity gap by identifying
+            students earlier, tracking risk patterns proactively, stabilizing families, and creating
+            real-world student enterprise opportunities inside the school ecosystem.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#visuals" class="btn primary">See the model</a>
+            <a href="#impact" class="btn secondary">View impact</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-image">
+            <img
+              src="unnamed(2).png"
+              alt="Bright Route scalable formula"
+              onclick="openLightbox(this.src)"
+            />
+          </div>
+          <h3>A scalable formula for rural graduation</h3>
+          <p>
+            Bright Route combines low-cost technology, existing school infrastructure, and an adapted
+            evidence-based model to create a sustainable path toward long-term student outcomes.
+          </p>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>6th Grade</strong>
+              Early identification before patterns harden
+            </div>
+            <div class="stat">
+              <strong>ABC</strong>
+              Attendance, behavior, and coursework tracking
+            </div>
+            <div class="stat">
+              <strong>$300K</strong>
+              Societal savings highlighted in the model
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why Bright Route exists</h2>
+          <p>
+            Traditional dropout prevention often begins too late and is rarely built for the realities
+            of rural communities. Bright Route focuses on earlier intervention, lower overhead, and a
+            model specifically shaped for rural middle schools.
+          </p>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h3>Early identification</h3>
+            <p>
+              Bright Route targets the middle school years, especially 6th grade, when attendance,
+              behavior, and coursework patterns can reveal long-term risk before disengagement becomes entrenched.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Rural-specific design</h3>
+            <p>
+              Rather than forcing urban or one-size-fits-all solutions into rural communities, the model
+              is built around rural school realities, resource constraints, and local partnerships.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Sustainable operations</h3>
+            <p>
+              The initiative minimizes overhead by using school facilities, simple data systems, and
+              student-run enterprise concepts that support both learning and program sustainability.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="model">
+      <div class="container">
+        <div class="section-head">
+          <h2>How the model works</h2>
+          <p>
+            Bright Route brings together practical infrastructure and proven intervention logic in a way
+            that is financially realistic and locally scalable.
+          </p>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h3>Low-cost tech integration</h3>
+            <p>
+              Basic data tracking and existing personal or school devices keep implementation simple and affordable.
+            </p>
+            <ul class="feature-list">
+              <li>Lightweight communication tools</li>
+              <li>Simple student monitoring systems</li>
+              <li>Lower administrative burden</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Existing school infrastructure</h3>
+            <p>
+              Programs operate directly on campus, reducing the need for new facilities and making after-school support easier to access.
+            </p>
+            <ul class="feature-list">
+              <li>On-site after-school programming</li>
+              <li>Embedded school partnerships</li>
+              <li>Reduced facility costs</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Proven model adaptation</h3>
+            <p>
+              The research-backed ABC framework is adapted specifically for rural middle school settings.
+            </p>
+            <ul class="feature-list">
+              <li>Attendance tracking</li>
+              <li>Behavior monitoring</li>
+              <li>Coursework-based early warning</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visuals">
+      <div class="container">
+        <div class="section-head">
+          <h2>Program visuals</h2>
+          <p>
+            These visuals summarize Bright Route’s differentiation, operating model, and scalable structure.
+            Click any image to expand it.
+          </p>
+        </div>
+
+        <div class="gallery">
+          <div class="image-card">
+            <img
+              src="Gemini_Generated_Image_77k0uo77k0uo77k0.png"
+              alt="Bright Route competition matrix"
+              onclick="openLightbox(this.src)"
+            />
+            <div class="image-caption">
+              <h3>Competition matrix</h3>
+              <p>
+                This comparison shows where Bright Route stands apart from traditional solutions,
+                especially in 6th-grade early identification, predictive ABC tracking, rural-specific design,
+                family financial stabilization, and student-run enterprise.
+              </p>
+            </div>
+          </div>
+
+          <div class="image-card">
+            <img
+              src="unnamed(1).png"
+              alt="Why Bright Route works"
+              onclick="openLightbox(this.src)"
+            />
+            <div class="image-caption">
+              <h3>Why this works</h3>
+              <p>
+                The model succeeds by combining low-cost technology, school-based implementation, and an
+                adapted evidence-based system rather than relying on expensive stand-alone programming.
+              </p>
+            </div>
+          </div>
+
+          <div class="image-card">
+            <img
+              src="unnamed(2).png"
+              alt="Bright Route scalable formula"
+              onclick="openLightbox(this.src)"
+            />
+            <div class="image-caption">
+              <h3>A scalable formula for rural graduation</h3>
+              <p>
+                This visual highlights the initiative’s economic logic, the importance of 6th grade as a
+                turning point, and the role of student-run micro-enterprise in sustaining operations.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Long-term impact</h2>
+          <p>
+            Bright Route is built not only to improve student outcomes, but also to reduce long-run social
+            and economic costs tied to disengagement and dropout.
+          </p>
+        </div>
+
+        <div class="impact-grid">
+          <div class="impact-box">
+            <h3>Strategic economic impact</h3>
+            <div class="impact-big">$300,000</div>
+            <p>
+              The model emphasizes the substantial societal savings associated with keeping students on a
+              path toward graduation, reducing future public costs and preserving productivity.
+            </p>
+          </div>
+
+          <div class="impact-box">
+            <h3>Earlier turning point</h3>
+            <p>
+              Bright Route intervenes in 6th grade, roughly three years earlier than many traditional
+              high-school-focused efforts. That earlier window creates a better chance to change habits,
+              improve support, and build momentum before disengagement compounds.
+            </p>
+          </div>
+
+          <div class="impact-box">
+            <h3>Family and community stabilization</h3>
+            <p>
+              By addressing family financial realities and tying support to local school systems,
+              the initiative aims to strengthen both student performance and the broader community environment around them.
+            </p>
+          </div>
+
+          <div class="impact-box">
+            <h3>Student-run enterprise</h3>
+            <p>
+              Supervised micro-enterprise opportunities help students build responsibility, financial
+              literacy, and ownership while also creating a practical revenue-support mechanism for the program itself.
+            </p>
+          </div>
+        </div>
+
+        <div class="cta">
+          <div>
+            <h2>Bright Route is built for scale.</h2>
+            <p>
+              With lower overhead, school-based delivery, and a clear rural focus, the initiative offers a
+              practical framework for communities looking to create earlier, stronger, and more sustainable
+              pathways to graduation.
+            </p>
+          </div>
+          <a href="#top" class="btn secondary">Back to top</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Bright Route Initiative © 2026
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <span class="lightbox-close" onclick="forceCloseLightbox()">&times;</span>
+    <img id="lightbox-image" src="" alt="Expanded visual" />
   </div>
-</div>
 
-<div class="section">
-  <h2>Why Current Solutions Fail</h2>
-  <p>Too late • Reactive • Under-resourced</p>
-</div>
+  <script>
+    function openLightbox(src) {
+      const lightbox = document.getElementById('lightbox');
+      const image = document.getElementById('lightbox-image');
+      image.src = src;
+      lightbox.classList.add('open');
+    }
 
-<div class="section">
-  <h2>The Opportunity</h2>
-  <p>We can identify at-risk students early—but no one acts in time.</p>
-</div>
+    function closeLightbox(event) {
+      if (event.target.id === 'lightbox') {
+        forceCloseLightbox();
+      }
+    }
 
-<div class="section">
-  <h2>Our Solution</h2>
-  <p>Early identification • Mentorship • Family support</p>
-</div>
+    function forceCloseLightbox() {
+      const lightbox = document.getElementById('lightbox');
+      const image = document.getElementById('lightbox-image');
+      lightbox.classList.remove('open');
+      image.src = '';
+    }
 
-<div class="section">
-  <h2>Impact</h2>
-  <p>Attendance ↑ • GPA ↑ • Graduation ↑</p>
-</div>
-
-<div class="section dark">
-  <h2>High Return Investment</h2>
-  <p>$1,000 per student vs $300,000+ cost per dropout</p>
-</div>
-
-<div class="section">
-  <h2>Intervene earlier. Change lives.</h2>
-</div>
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        forceCloseLightbox();
+      }
+    });
+  </script>
 
 </body>
 </html>
